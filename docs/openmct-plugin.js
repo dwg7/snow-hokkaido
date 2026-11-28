@@ -71,7 +71,7 @@ window.SnowHokkaidoPlugin = function SnowHokkaidoPlugin(options) {
     host.appendChild(el('h2', 'sh-h', '北海道の積雪'));
     host.appendChild(el('p', 'sh-p', '北海道の積雪を、雲で見えなかったことも含めて記録する台帳の計器盤。左のツリーから計器を選んでください。'));
     host.appendChild(el('p', 'sh-p sh-muted', ATTRIBUTION));
-    host.appendChild(el('p', 'sh-p', '現在は2026-10-18の1パス(北海道の広い範囲を1回で撮影した1回分)の集計です。写真に写らなかった市町村は「無データ」です。地図の計器は、セルの色の上に、背景地図の線画(海岸・川・道路・行政界)と地名を重ねて表示します。'));
+    host.appendChild(el('p', 'sh-p', '2024-08から毎日、新しい撮影を取り込んでいます。その日の撮影に写らなかった市町村や、雲で見えなかった市町村は、当日の計器では「無データ」です(累積と地図の計器は、最後に見えた状態を使います)。地図の計器は、セルの色の上に、背景地図の線画(海岸・川・道路・行政界)と地名を重ねて表示します。'));
     fetchDaily('stage1.json').then((m) => {
       host.appendChild(el('p', 'sh-p sh-muted', '観測: ' + m.asOf + ' / ' + m.scene + ' / ' + m.algo_version + ' (暫定の判定規則)'));
     }).catch(() => {});
