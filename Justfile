@@ -1,5 +1,7 @@
 # Stage-1 tile; override with `just tile=9/459/187 cellmap`
 tile := "9/459/186"
+# exact versions of every library (constraints.txt), added to each `uv run` below so a release cannot break the nightly run
+pins := "--with-requirements " + justfile_directory() / "constraints.txt"
 deps := "--with geopandas --with pyogrio --with shapely --with pyproj --with rasterio --with pandas --with pyarrow --with numpy"
 
 # Download MLIT N03 (administrative areas, 2026-01-01) for `just cellmap`. Not redistributed by this repository.
@@ -9,29 +11,29 @@ fetch-n03:
     unzip -q -o data/raw/n03-20260101.zip -d data/raw/n03-20260101
 
 cellmap:
-    uv run {{deps}} python src/make_cellmap.py --n03 data/raw/n03-20260101/N03-20260101_01.shp
+    uv run {{pins}} {{deps}} python src/make_cellmap.py --n03 data/raw/n03-20260101/N03-20260101_01.shp
 
 obs date *args:
-    uv run --with rasterio --with numpy --with pyproj --with shapely python src/make_obs.py --date {{date}} {{args}}
+    uv run {{pins}} --with rasterio --with numpy --with pyproj --with shapely python src/make_obs.py --date {{date}} {{args}}
 
 events +obs:
-    uv run --with rasterio --with numpy --with pandas --with pyarrow python src/make_events.py --obs {{obs}}
+    uv run {{pins}} --with rasterio --with numpy --with pandas --with pyarrow python src/make_events.py --obs {{obs}}
 
 test:
-    uv run --with pytest --with rasterio --with numpy --with pandas --with pyarrow --with pmtiles --with pillow --with pyproj --with shapely pytest -q
+    uv run {{pins}} --with pytest --with rasterio --with numpy --with pandas --with pyarrow --with pmtiles --with pillow --with pyproj --with shapely pytest -q
 
 docs-data:
-    uv run --with pandas --with pyarrow python src/export_docs.py
+    uv run {{pins}} --with pandas --with pyarrow python src/export_docs.py
 
 view-tiles date:
-    uv run --with rasterio --with numpy --with pyproj --with pillow --with pmtiles python src/make_view_tiles.py --date {{date}}
+    uv run {{pins}} --with rasterio --with numpy --with pyproj --with pillow --with pmtiles python src/make_view_tiles.py --date {{date}}
 
 state upto *args:
-    uv run --with rasterio --with numpy --with pandas --with pyarrow --with pyproj --with pillow --with pmtiles python src/make_state.py --upto {{upto}} {{args}}
+    uv run {{pins}} --with rasterio --with numpy --with pandas --with pyarrow --with pyproj --with pillow --with pmtiles python src/make_state.py --upto {{upto}} {{args}}
 
 # Build the staging directory for Source Cooperative and print the plan (dry run). Add --upload to really sync.
 publish *args:
-    uv run --with rasterio --with numpy python src/publish.py {{args}}
+    uv run {{pins}} --with rasterio --with numpy python src/publish.py {{args}}
 
 # Process every JST day from `newest` back to `oldest`, newest first (so the latest days fill in first). Resumable.
 obs-range newest oldest *args:
