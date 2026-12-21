@@ -50,7 +50,7 @@ Query: bbox 142.73,43.58,143.44,44.09; datetime 2026-09-01..2026-10-18.
 
 ## Dashboard (docs/)
 
-- Open MCT 4.3.1 + MapLibre GL JS 5.6.0 (both pinned on unpkg, files confirmed to exist). Tree: root -> MapLibre instrument + three tabularmaps instruments (snow rate, cloud rate, visible rate). Structure follows the cafebabe notes and tabularmaps/do (provider triple, no Telemetry API/Plot/Display Layout).
+- Open MCT 4.3.1 + MapLibre GL JS 5.24.2 (both pinned on unpkg, files confirmed to exist). Tree: root -> MapLibre instrument + three tabularmaps instruments (snow rate, cloud rate, visible rate). Structure follows the cafebabe notes and tabularmaps/do (provider triple, no Telemetry API/Plot/Display Layout).
 - Basemap: `https://stars.optgeo.org/style/bvmap-starlight.json` (CORS allowed for localhost; the `/styles/` path 301-redirects to `/style/`). Vendored tabularmaps core: see `docs/vendor/tabularmap/SOURCE.txt`.
 - Checked only in the Claude desktop app's embedded browser. Not checked in Chrome/Safari/Firefox, on phones, or on GitHub Pages.
 - Rendering quirk: with `raster-resampling: 'nearest'` the class overlay rendered black there; `linear` works. Cause **unconfirmed**. Earlier probes also showed partial alpha / `raster-opacity < 1` rendering dark; the PNG is now opaque (alpha 0/255) and opacity stays 1, so translucency was not re-tested.
