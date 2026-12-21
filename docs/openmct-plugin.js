@@ -181,7 +181,7 @@ window.SnowHokkaidoPlugin = function SnowHokkaidoPlugin(options) {
       // A buffer is ready when its count of loaded tiles is above 0 and has not changed for 300 ms. (MapLibre's
       // isSourceLoaded() never turns true here, and tiles outside the PMTiles archive stay "loading" for good, so
       // "nothing is loading" cannot be used.) The count comes from the source cache's tile table, an internal API
-      // (checked on maplibre-gl 5.6.0 and 5.24.2); a 12 s cap in loaded() guards against that changing. One 100 ms timer updates every buffer.
+      // (checked on maplibre-gl 5.6.0, 5.24.2 and 6.23.1); a 12 s cap in loaded() guards against that changing. One 100 ms timer updates every buffer.
       let tracker = null, loadMs = 0;  // loadMs: moving average of the time one date takes to load
       // How many dates to prefetch: one while loading keeps up with the frame time, two when it does not (a slow connection
       // gains little from more, they share the bandwidth).
