@@ -180,17 +180,20 @@ window.SnowHokkaidoPlugin = function SnowHokkaidoPlugin(options) {
       function dropAllPre() { for (const bf of pre.values()) drop(bf); pre.clear(); }
       // A buffer is ready when its count of loaded tiles is above 0 and has not changed for 300 ms. (MapLibre's
       // isSourceLoaded() never turns true here, and tiles outside the PMTiles archive stay "loading" for good, so
-      // "nothing is loading" cannot be used.) The count comes from the source cache's tile table, an internal API of
-      // maplibre-gl 5.6.0; a 12 s cap in loaded() guards against that changing. One 100 ms timer updates every buffer.
+      // "nothing is loading" cannot be used.) The count comes from the source cache's tile table, an internal API
+      // (checked on maplibre-gl 5.6.0 and 5.24.2); a 12 s cap in loaded() guards against that changing. One 100 ms timer updates every buffer.
       let tracker = null, loadMs = 0;  // loadMs: moving average of the time one date takes to load
       // How many dates to prefetch: one while loading keeps up with the frame time, two when it does not (a slow connection
       // gains little from more, they share the bandwidth).
       const prefetchDepth = (frameMs) => (loadMs > 0.8 * frameMs ? 2 : 1);
+      // `sourceCaches` became `tileManagers` and `_tiles` moved to `_inViewTiles._tiles` (maplibre-gl 5.6.0 -> 5.24.2); both layouts are tried so that either version works.
+      const tileManagerOf = (id) => { const st = map.style; const t = st && (st.tileManagers || st.sourceCaches); return t && t[id]; };
       function trackBuffers() {
         const now = performance.now();
         for (const bf of live) {
-          const c = map.style && map.style.sourceCaches && map.style.sourceCaches[bf.id];
-          const n = c && c._tiles ? Object.values(c._tiles).filter((t) => t.state === 'loaded').length : 0;
+          const c = tileManagerOf(bf.id);
+          const tiles = c && (c._tiles || (c._inViewTiles && c._inViewTiles._tiles));  // 5.6.0: _tiles; 5.24.2: _inViewTiles._tiles
+          const n = tiles ? Object.values(tiles).filter((t) => t.state === 'loaded').length : 0;
           if (n !== bf.n) { bf.n = n; bf.since = now; }
           if (!bf.ready && settled(bf)) {  // first time ready: remember how long a date takes to load on this connection
             bf.ready = true;
