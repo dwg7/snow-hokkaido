@@ -103,6 +103,8 @@ window.SnowHokkaidoPlugin = function SnowHokkaidoPlugin(options) {
   const AGE_LABELS = ['〜1', '2–3', '4–7', '8–14', '15〜'];  // days since the cell was last seen clear (bucket edges: pixel.AGE_BUCKETS)
 
   function mapView(host, state) {
+    // blocked (SRI mismatch) or unreachable MapLibre: say so instead of leaving the view blank
+    if (!window.maplibregl) { host.appendChild(el('p', 'sh-p', '地図ライブラリの読み込みに失敗しました。再読み込みしてください。')); return; }
     ensurePmtiles();
     const wrap = el('div', 'sh-map');
     host.appendChild(wrap);

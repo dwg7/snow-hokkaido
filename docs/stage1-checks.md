@@ -155,3 +155,16 @@ Cause: a bug of ours, not the connection. The "loaded" test counted tiles only f
 ## 3D and hillshade (2026-10-26)
 
 Two toggles under the date picker, both off by default: `3D` (MapLibre terrain, exaggeration 1.5, pitch 60) and `陰影` (hillshade, exaggeration 0.2, light from the north-west), from `stars.optgeo.org/mapterhorn-japan-bridge` (GSI DEM, Terrarium WebP, 512 px tiles of 140-230 KB, `max-age` 4 h; CORS is allowed for dwg7.unopengis.org and localhost:8765, others not checked). The DEM is fetched only when a toggle is used. Looked at by eye around Daisetsuzan on 2026-10-25 in the embedded browser: the relief makes the terrain readable and the snow cells stay distinct in 3D; the hillshade at 0.35 muddied the greens, so it was lowered to 0.2 (whether that is enough is for the owner to judge on screen; remove the toggle if not). The cells are 112 m squares, so they look blocky when seen obliquely. Not checked: animation performance with the terrain on, other browsers, phones.
+
+## Subresource Integrity: what is covered and what is not (2026-12-23)
+
+Decision (owner, 2026-12-23): keep SRI on the CDN tags of `docs/index.html` only, and record the gaps here. Not adopted this time: serving MapLibre from this repository (`setWorkerUrl`), and going back to 5.24.2.
+
+Covered (sha384 `integrity`): Open MCT 4.3.1 CSS and JS, MapLibre GL JS 6.23.1 CSS, its main module `maplibre-gl.mjs` (through a `modulepreload` link), PMTiles 4.5.0.
+
+Not covered:
+- `maplibre-gl-worker.mjs` (about 507 KB), which MapLibre fetches by itself.
+- What Open MCT loads on its own (its theme stylesheet a second time, fonts, images).
+- The basemap style and tiles (stars.optgeo.org) and the data on Source Cooperative.
+
+Checked in the desktop app's browser pane (Chromium) on 2026-12-23: with a wrong hash for `maplibre-gl.mjs` the browser blocks the module and the map view says the library failed to load. Not checked: whether other browsers enforce `integrity` on `modulepreload`.
