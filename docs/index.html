@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://data.source.coop" crossorigin />
     <link rel="preconnect" href="https://stars.optgeo.org" crossorigin />
     <link rel="stylesheet" href="https://unpkg.com/openmct@4.3.1/dist/espressoTheme.css" />
-    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="./vendor/tabularmap/style.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -19,13 +19,18 @@
       window.SharedWorker = undefined;
     </script>
     <script src="https://unpkg.com/openmct@4.3.1/dist/openmct.js"></script>
-    <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+    <!-- MapLibre v6 ships only as an ES module. The two module scripts (this one, then the start-up script below) run in
+         document order after the classic scripts, so window.maplibregl exists before Open MCT starts. -->
+    <script type="module">
+      import * as maplibregl from "https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
+      window.maplibregl = maplibregl;
+    </script>
     <script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>
     <div id="app"></div>
     <script src="./vendor/tabularmap/tabularmap.js"></script>
     <script src="./openmct-plugin.js"></script>
     <script src="./shell.js"></script>
-    <script>
+    <script type="module">
       (function () {
         const script = document.querySelector('script[src*="openmct.js"]');
         if (script) openmct.setAssetPath(script.src.replace(/openmct\.js(?:\?.*)?$/, ''));
