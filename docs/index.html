@@ -8,8 +8,13 @@
     <!-- open the connections early: the first request to each host otherwise pays the connection setup (up to 2.5 s measured) -->
     <link rel="preconnect" href="https://data.source.coop" crossorigin />
     <link rel="preconnect" href="https://stars.optgeo.org" crossorigin />
-    <link rel="stylesheet" href="https://unpkg.com/openmct@4.3.1/dist/espressoTheme.css" />
-    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="https://unpkg.com/openmct@4.3.1/dist/espressoTheme.css" integrity="sha384-cBz3f3g1mTDPunwfMkXydL83Kn+q2m1jqd4iifEQT+3tVWLMqIMI3s8qsuIFYEhZ" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css" integrity="sha384-0VSxjfmKF/t6E4OLAwRKd90fl8AF2H9tSH2JdL/wZEGOZ02aH7SJvhJj29HLYGS8" crossorigin="anonymous" />
+    <!-- SRI (as in dwg7/sas0 D87): recompute a hash when its version changes, or the browser refuses the file:
+         curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A
+         For a module the hash goes on this modulepreload link, not on the import. The MapLibre worker
+         (maplibre-gl-worker.mjs) is loaded by the library itself and is not covered. -->
+    <link rel="modulepreload" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs" integrity="sha384-5JKYOf952FMbke/L/yT2gDmThpALZY9TcxlRgcdksJ1g0GtVdCIq46Jn7EqDZqmY" crossorigin="anonymous" />
     <link rel="stylesheet" href="./vendor/tabularmap/style.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -18,14 +23,14 @@
       // Over a CDN the search indexer's SharedWorker is blocked cross-origin; fall back to the synchronous path.
       window.SharedWorker = undefined;
     </script>
-    <script src="https://unpkg.com/openmct@4.3.1/dist/openmct.js"></script>
+    <script src="https://unpkg.com/openmct@4.3.1/dist/openmct.js" integrity="sha384-l8KkfXph62CBLSfH/huF29xI7FQ9sxOZc8fEfUPDs9YSFaz5yaEdtTqgIT7aWbN3" crossorigin="anonymous"></script>
     <!-- MapLibre v6 ships only as an ES module. The two module scripts (this one, then the start-up script below) run in
          document order after the classic scripts, so window.maplibregl exists before Open MCT starts. -->
     <script type="module">
       import * as maplibregl from "https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
       window.maplibregl = maplibregl;
     </script>
-    <script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>
+    <script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js" integrity="sha384-pbKNZbDshUsLnZMIVsn/t+j3xEY9PGfuX5Z22l5rcy/obXz3EwaMx1F5d9sRsJMn" crossorigin="anonymous"></script>
     <div id="app"></div>
     <script src="./vendor/tabularmap/tabularmap.js"></script>
     <script src="./openmct-plugin.js"></script>
